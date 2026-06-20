@@ -17,8 +17,7 @@ const description =
   "I build ML systems that don't just work in notebooks — they run in production, with monitoring, rollback, and observability built in.";
 
 export const metadata: Metadata = {
-  // TODO: replace with real Vercel URL after first deployment
-  metadataBase: new URL("https://sabharisriram.dev"),
+  metadataBase: new URL("https://sabhari-sriram.vercel.app"),
   title: "Sabhari Sriram — AI/ML Engineer",
   description,
   openGraph: {
