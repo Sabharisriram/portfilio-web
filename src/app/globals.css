@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* ── Design tokens ─────────────────────────────────────────────────────────── */
+@theme inline {
+  /* surfaces */
+  --color-surface:      #0d0d0f;
+  --color-surface-2:    #111114;
+  --color-surface-3:    #16161a;
+  --color-card:         #1a1a1f;
+  --color-card-hover:   #1e1e24;
+
+  /* text */
+  --color-content:      #e8e8ed;
+  --color-muted:        #8a8a99;
+  --color-dim:          #5a5a6a;
+
+  /* fonts */
+  --font-sans:  var(--font-inter);
+  --font-mono:  var(--font-jetbrains);
+}
+
+/* ── Runtime CSS vars (for gradients, rgba, inline styles) ──────────────────── */
+:root {
+  --amber:         #f59e0b;
+  --amber-light:   #fbbf24;
+  --border:        rgba(255, 255, 255, 0.07);
+  --border-amber:  rgba(245, 158, 11, 0.35);
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0d0d0f;
+  color: #e8e8ed;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── Selection ──────────────────────────────────────────────────────────────── */
+::selection {
+  background: rgba(245, 158, 11, 0.25);
+  color: #fff;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar          { width: 5px; }
+::-webkit-scrollbar-track    { background: #0d0d0f; }
+::-webkit-scrollbar-thumb    { background: #16161a; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(245, 158, 11, 0.35); }
