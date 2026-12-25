@@ -1,83 +1,76 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Mail } from "lucide-react";
 import { contact } from "@/data/content";
+import { Mail } from "lucide-react";
 
-function GithubIcon({ size = 16 }: { size?: number }) {
+function GithubIcon({ size = 17 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.66.8.55A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
     </svg>
   );
 }
 
-function LinkedinIcon({ size = 16 }: { size?: number }) {
+function LinkedinIcon({ size = 17 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z" />
-      <circle cx="4" cy="4" r="2" />
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13Zm1.78 13.02H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z" />
     </svg>
   );
 }
-
-const iconMap = {
-  email: Mail,
-  github: GithubIcon,
-  linkedin: LinkedinIcon,
-} as const;
 
 export default function Contact() {
   return (
     <section
       id="contact"
-      className="py-28 bg-surface scroll-mt-20"
-      style={{ borderTop: "1px solid var(--border)" }}
+      className="py-32 border-t border-[var(--line)] relative overflow-hidden"
     >
-      <div className="max-w-5xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-48px" }}
-          transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
-          className="max-w-xl mx-auto text-center"
-        >
-          <p className="font-mono text-[11px] tracking-[0.15em] uppercase text-amber-500 mb-4">
-            Contact
-          </p>
-          <h2 className="text-[clamp(2rem,4vw,2.9rem)] font-bold tracking-[-0.03em] leading-[1.15] text-content mb-4">
-            {contact.headingLine1}
-            <br />
-            {contact.headingLine2}{" "}
-            <span className="text-amber-500">{contact.headingAccent}</span>
-          </h2>
-          <p className="text-[15px] text-muted leading-[1.75] mb-10">
-            {contact.subtext}
-          </p>
+      <div
+        className="absolute bottom-[-200px] left-1/2 -translate-x-1/2 h-[420px] w-[720px] pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, rgba(255,122,89,0.08) 0%, transparent 65%)",
+        }}
+      />
+      <div className="relative max-w-6xl mx-auto px-6">
+        <h2 className="text-4xl sm:text-7xl font-extrabold tracking-[-0.035em] text-content max-w-4xl leading-[1.0]">
+          {contact.heading}
+        </h2>
+        <p className="mt-6 text-lg text-muted leading-relaxed max-w-xl">
+          {contact.subtext}
+        </p>
 
-          <div className="flex items-center justify-center flex-wrap gap-3">
-            {contact.links.map((link) => {
-              const Icon = iconMap[link.type];
-              const isPrimary = link.type === "email";
-              return (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target={link.type !== "email" ? "_blank" : undefined}
-                  rel={link.type !== "email" ? "noopener noreferrer" : undefined}
-                  className={
-                    isPrimary
-                      ? "inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-amber-500 text-surface text-sm font-semibold border border-amber-500 hover:bg-amber-400 hover:border-amber-400 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(245,158,11,0.3)]"
-                      : "inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-transparent text-content text-sm font-medium border border-white/[0.07] hover:border-amber-500 hover:text-amber-500 transition-all duration-200 hover:-translate-y-0.5"
-                  }
-                >
-                  <Icon size={16} />
-                  {link.label}
-                </a>
-              );
-            })}
-          </div>
-        </motion.div>
+        <ul className="mt-12 space-y-4">
+          {contact.links.map((l) => (
+            <li key={l.href}>
+              <a
+                href={l.href}
+                target={l.type === "email" ? undefined : "_blank"}
+                rel={l.type === "email" ? undefined : "noopener noreferrer"}
+                className="group inline-flex items-center gap-4"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-md border border-[var(--line-strong)] text-muted transition-colors group-hover:border-signal group-hover:text-signal">
+                  {l.type === "email" && <Mail size={17} strokeWidth={1.8} />}
+                  {l.type === "github" && <GithubIcon />}
+                  {l.type === "linkedin" && <LinkedinIcon />}
+                </span>
+                <span className="link-under font-mono text-sm sm:text-base text-content">
+                  {l.label}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

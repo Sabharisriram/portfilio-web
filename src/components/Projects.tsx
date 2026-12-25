@@ -1,134 +1,242 @@
-"use client";
+import Image from "next/image";
+import { projects, type Project, type Shot } from "@/data/content";
+import FlowDiagram, { DiagramLegend } from "@/components/FlowDiagram";
+import DeadReckoning from "@/components/DeadReckoning";
+import { ArrowUpRight, ChevronDown, Plus } from "lucide-react";
 
-import { motion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
-
-function GithubIcon({ size = 15 }: { size?: number }) {
+function Screenshot({ shot, priority }: { shot: Shot; priority?: boolean }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-    </svg>
+    <figure className="rounded-xl border border-[var(--line)] bg-panel overflow-hidden">
+      {/* window chrome */}
+      <div className="flex items-center gap-1.5 px-4 py-2.5 border-b border-[var(--line)]">
+        <span className="h-2.5 w-2.5 rounded-full bg-[rgba(148,180,255,0.22)]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[rgba(148,180,255,0.22)]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[rgba(148,180,255,0.22)]" />
+      </div>
+      <a href={shot.src} target="_blank" rel="noopener noreferrer">
+        <Image
+          src={shot.src}
+          alt={shot.alt}
+          width={shot.width}
+          height={shot.height}
+          sizes="(min-width: 1152px) 1104px, 100vw"
+          priority={priority}
+          className="w-full h-auto"
+        />
+      </a>
+      <figcaption className="px-5 py-3 border-t border-[var(--line)] text-sm text-muted">
+        {shot.caption}
+      </figcaption>
+    </figure>
   );
 }
-import { projects } from "@/data/content";
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 32 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.4, 0, 0.2, 1] as const },
-  },
-};
+function Architecture({ p }: { p: Project }) {
+  return (
+    <figure className="rounded-xl border border-[var(--line)] bg-[rgba(11,18,34,0.6)]">
+      <div className="overflow-x-auto p-5">
+        <div className="min-w-[760px]">
+          <FlowDiagram
+            diagram={p.diagram}
+            uid={p.slug}
+            label={`Architecture of ${p.name}`}
+          />
+        </div>
+      </div>
+      <figcaption className="px-5 py-3 border-t border-[var(--line)]">
+        <p className="md:hidden mb-2 text-xs text-muted">
+          Swipe sideways to see the whole diagram.
+        </p>
+        <DiagramLegend />
+      </figcaption>
+    </figure>
+  );
+}
 
 export default function Projects() {
   return (
-    <section
-      id="projects"
-      className="py-28 bg-surface-2 scroll-mt-20"
-      style={{ borderTop: "1px solid var(--border)" }}
-    >
-      <div className="max-w-5xl mx-auto px-6">
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-48px" }}
-          transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
-          className="font-mono text-[11px] tracking-[0.15em] uppercase text-amber-500 mb-3"
-        >
-          Projects
-        </motion.p>
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-48px" }}
-          transition={{ duration: 0.55, delay: 0.07, ease: [0.4, 0, 0.2, 1] }}
-          className="text-[clamp(2rem,4vw,2.9rem)] font-bold tracking-[-0.03em] leading-[1.15] text-content mb-12"
-        >
-          Things I&apos;ve{" "}
-          <span className="text-amber-500">built.</span>
-        </motion.h2>
+    <section id="work" className="pt-28 border-t border-[var(--line)]">
+      <div className="max-w-6xl mx-auto px-6">
+        <h2 className="text-4xl sm:text-6xl font-extrabold tracking-[-0.03em] text-content">
+          Selected work
+        </h2>
+        <p className="mt-5 text-lg text-muted leading-relaxed max-w-2xl">
+          Four systems. Each opens into a full case study: the problem, how it
+          works, and the decisions I&apos;d defend in a design review.
+        </p>
 
-        <div className="flex flex-col gap-5">
-          {projects.map((project, i) => (
-            <motion.div
-              key={project.slug}
-              variants={cardVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-48px" }}
-              transition={{ delay: i * 0.1 }}
-              className="group relative grid sm:grid-cols-[56px_1fr] gap-5 p-7 rounded-xl bg-card border border-white/[0.07] hover:border-amber-500/35 hover:bg-card-hover transition-all duration-250 hover:-translate-y-0.5 hover:shadow-[0_16px_48px_rgba(0,0,0,0.4)]"
-            >
-              {/* Top amber line on hover */}
-              <div className="absolute inset-x-0 top-0 h-[2px] rounded-t-xl bg-gradient-to-r from-transparent via-amber-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-250" />
+        {/* jump list */}
+        <ul className="mt-8 flex flex-wrap gap-2">
+          {projects.map((p) => (
+            <li key={p.slug}>
+              <a
+                href={`#${p.slug}`}
+                className="inline-block rounded-full border border-[var(--line-strong)] px-4 py-1.5 text-sm text-muted transition-colors hover:border-signal hover:text-signal"
+              >
+                {p.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-              {/* Number */}
-              <span className="font-mono text-[13px] font-medium text-dim group-hover:text-amber-500 transition-colors duration-200 pt-0.5 hidden sm:block">
-                {project.number}
-              </span>
-
-              {/* Body */}
-              <div className="flex flex-col gap-3.5">
-                {/* Header row */}
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="font-mono text-[10.5px] tracking-[0.12em] uppercase text-amber-500 mb-2">
-                      {project.tagline}
-                    </p>
-                    <h3 className="text-[clamp(1rem,2vw,1.2rem)] font-semibold text-content leading-[1.35] tracking-[-0.01em]">
-                      {project.title}
-                    </h3>
-                  </div>
-
-                  {/* Icon links */}
-                  <div className="flex items-center gap-2 flex-shrink-0 pt-1">
-                    {project.links.github && (
-                      <a
-                        href={project.links.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="GitHub"
-                        className="flex items-center justify-center w-8 h-8 rounded-md border border-white/[0.07] text-muted hover:text-amber-500 hover:border-amber-500 hover:bg-amber-500/10 transition-all duration-150"
-                      >
-                        <GithubIcon size={15} />
-                      </a>
-                    )}
-                    {project.links.demo && (
-                      <a
-                        href={project.links.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Live demo"
-                        className="flex items-center justify-center w-8 h-8 rounded-md border border-white/[0.07] text-muted hover:text-amber-500 hover:border-amber-500 hover:bg-amber-500/10 transition-all duration-150"
-                      >
-                        <ExternalLink size={15} />
-                      </a>
-                    )}
-                  </div>
+      {projects.map((p, idx) => {
+        const lead = p.shots?.[0];
+        const leadIsDiagram = !lead && !p.demo;
+        return (
+          <article
+            key={p.slug}
+            id={p.slug}
+            className={`py-20 scroll-mt-16 ${idx > 0 ? "border-t border-[var(--line)]" : ""}`}
+          >
+            <div className="max-w-6xl mx-auto px-6">
+              {/* title row */}
+              <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+                <div>
+                  <p className="font-mono text-sm text-trace">{p.kind}</p>
+                  <h3 className="mt-2 text-3xl sm:text-5xl font-bold tracking-[-0.025em] text-content">
+                    {p.name}
+                  </h3>
                 </div>
-
-                {/* Description */}
-                <p className="text-[14px] text-muted leading-[1.75]">
-                  {project.description}
-                </p>
-
-                {/* Tags */}
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="inline-block px-2.5 py-0.5 rounded text-[11.5px] font-mono text-muted bg-surface-2 border border-white/[0.06] hover:text-amber-500 hover:border-amber-500/30 hover:bg-amber-500/[0.05] transition-all duration-150 cursor-default"
+                <div className="flex items-center gap-3">
+                  {p.links.demo && (
+                    <a
+                      href={p.links.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-md bg-signal px-4 py-2 text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5"
                     >
-                      {tag}
-                    </span>
-                  ))}
+                      Open live demo
+                      <ArrowUpRight size={15} strokeWidth={2.4} />
+                    </a>
+                  )}
+                  {p.links.github && (
+                    <a
+                      href={p.links.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-[var(--line-strong)] px-4 py-2 text-sm font-semibold text-content transition-colors hover:border-signal hover:text-signal"
+                    >
+                      Read the code
+                      <ArrowUpRight size={15} strokeWidth={2.4} />
+                    </a>
+                  )}
                 </div>
               </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
+
+              <p className="mt-6 text-xl sm:text-2xl leading-snug text-content max-w-3xl">
+                {p.headline}
+              </p>
+
+              {/* numbers */}
+              <dl className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-x-8 border-t border-[var(--line)]">
+                {p.metrics.map((m) => (
+                  <div key={m.label} className="py-5 border-b border-[var(--line)]">
+                    <dd className="font-mono text-3xl text-trace tabular-nums">
+                      {m.value}
+                    </dd>
+                    <dt className="mt-1.5 text-sm text-muted">{m.label}</dt>
+                  </div>
+                ))}
+              </dl>
+
+              {/* lead visual: real screenshot, live demo, or the architecture */}
+              <div className="mt-10">
+                {lead && <Screenshot shot={lead} priority={idx === 0} />}
+                {p.demo === "dead-reckoning" && <DeadReckoning />}
+                {leadIsDiagram && <Architecture p={p} />}
+              </div>
+
+              {p.evidence && (
+                <p className="mt-5 text-muted leading-relaxed max-w-3xl border-l-2 border-trace pl-4">
+                  {p.evidence}
+                </p>
+              )}
+
+              {/* full case study */}
+              <details className="case mt-10">
+                <summary className="inline-flex items-center gap-2 rounded-md border border-[var(--line-strong)] px-5 py-2.5 text-sm font-semibold text-content transition-colors hover:border-trace">
+                  <span className="when-closed">Read the full case study</span>
+                  <span className="when-open">Close the case study</span>
+                  <ChevronDown size={16} className="chev" />
+                </summary>
+
+                <div className="mt-10 grid lg:grid-cols-2 gap-12 lg:gap-16">
+                  <div>
+                    <h4 className="text-sm font-semibold text-content">
+                      The problem
+                    </h4>
+                    <p className="mt-2 text-muted leading-relaxed max-w-prose">
+                      {p.problem}
+                    </p>
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-semibold text-content">
+                      How it works
+                    </h4>
+                    <ol className="mt-3 space-y-3 max-w-prose">
+                      {p.approach.map((step, i) => (
+                        <li key={i} className="flex gap-4 text-muted leading-relaxed">
+                          <span className="font-mono text-sm text-trace pt-0.5 tabular-nums">
+                            {i + 1}
+                          </span>
+                          <span>{step}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                </div>
+
+                {!leadIsDiagram && (
+                  <div className="mt-12">
+                    <Architecture p={p} />
+                  </div>
+                )}
+
+                {p.shots?.slice(1).map((s) => (
+                  <div key={s.src} className="mt-8">
+                    <Screenshot shot={s} />
+                  </div>
+                ))}
+
+                <h4 className="mt-12 text-sm font-semibold text-content">
+                  Engineering decisions
+                </h4>
+                <div className="mt-3 border-t border-[var(--line)]">
+                  {p.decisions.map((d, i) => (
+                    <details
+                      key={d.title}
+                      className="decision border-b border-[var(--line)]"
+                      open={i === 0}
+                    >
+                      <summary className="flex items-center justify-between gap-6 py-4 text-muted hover:text-content transition-colors">
+                        <span className="text-base sm:text-lg font-medium">
+                          {d.title}
+                        </span>
+                        <Plus size={18} className="chev shrink-0 text-dim" />
+                      </summary>
+                      <p className="pb-5 text-muted leading-relaxed max-w-prose">
+                        {d.body}
+                      </p>
+                    </details>
+                  ))}
+                </div>
+
+                <ul className="mt-8 flex flex-wrap gap-2">
+                  {p.tags.map((t) => (
+                    <li
+                      key={t}
+                      className="rounded border border-[var(--line)] px-2.5 py-1 font-mono text-[11px] text-muted"
+                    >
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </div>
+          </article>
+        );
+      })}
     </section>
   );
 }

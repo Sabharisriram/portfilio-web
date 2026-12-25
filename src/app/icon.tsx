@@ -13,13 +13,14 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0d0d0f",
+          background: "#070b14",
+          border: "1px solid rgba(125,214,255,0.35)",
           borderRadius: "6px",
         }}
       >
         <span
           style={{
-            color: "#f59e0b",
+            color: "#7dd6ff",
             fontSize: "15px",
             fontWeight: 700,
             fontFamily: "monospace",
