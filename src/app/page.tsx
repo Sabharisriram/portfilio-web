@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
 import About from "@/components/About";
+import Approach from "@/components/Approach";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import CommandPalette from "@/components/CommandPalette";
@@ -13,9 +14,10 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <About />
         <Projects />
         <Experience />
-        <About />
+        <Approach />
         <Contact />
       </main>
       <Footer />

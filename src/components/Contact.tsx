@@ -1,5 +1,5 @@
 import { contact } from "@/data/content";
-import { Mail } from "lucide-react";
+import { Code2, Mail } from "lucide-react";
 
 function GithubIcon({ size = 17 }: { size?: number }) {
   return (
@@ -63,6 +63,7 @@ export default function Contact() {
                   {l.type === "email" && <Mail size={17} strokeWidth={1.8} />}
                   {l.type === "github" && <GithubIcon />}
                   {l.type === "linkedin" && <LinkedinIcon />}
+                  {l.type === "leetcode" && <Code2 size={17} strokeWidth={1.8} />}
                 </span>
                 <span className="link-under font-mono text-sm sm:text-base text-content">
                   {l.label}

@@ -66,7 +66,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event("open-command-palette"))}
-            className="hidden sm:inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-content"
+            className="hidden lg:inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-content"
             aria-label="Open command palette"
           >
             Jump to <kbd>Ctrl K</kbd>

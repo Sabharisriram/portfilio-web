@@ -68,15 +68,16 @@ export type ExperienceEntry = {
 export type ContactLink = {
   label: string;
   href: string;
-  type: "email" | "github" | "linkedin";
+  type: "email" | "github" | "linkedin" | "leetcode";
 };
 
 // ─── NAV ──────────────────────────────────────────────────────────────────────
 
 export const navLinks: NavLink[] = [
+  { label: "About", href: "#about" },
   { label: "Work", href: "#work" },
   { label: "Experience", href: "#experience" },
-  { label: "About", href: "#about" },
+  { label: "Approach", href: "#approach" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -472,11 +473,51 @@ export const projects: Project[] = [
 // ─── ABOUT ────────────────────────────────────────────────────────────────────
 
 export const about = {
-  heading: "From notebooks to production.",
+  heading: "About me",
+  lead: "I'm Sabhari Sriram, an AI engineer from Tamil Nadu, India. I like the part of machine learning that starts after the model works once.",
   paragraphs: [
-    "I'm an AI & Data Science graduate working as an AI engineer at Neural Defend. The part of ML I like most is everything after the model works once: wrapping it in an API, containerizing it, measuring it, and deciding what happens when it gets worse.",
-    "That shows up in what I build. The interesting code in my projects is rarely the model call. It's the async boundary around it, the fallback when it fails, and the test suite that runs without it.",
+    "I graduated in 2026 with a B.Tech in Artificial Intelligence and Data Science from Karpagam College of Engineering, and I now work at Neural Defend on deepfake detection. There I build the datasets and evaluation pipelines used to test detection models against AI-generated images, face swaps, and synthetic video and audio.",
+    "Before that I interned at DataReveal, where I built preprocessing pipelines and trained classical ML models. That is where I learned that most of the work sits around the model: getting data into shape, wrapping the model in an API, containerizing it, measuring it, and deciding what happens when it gets worse.",
+    "The projects on this page are where I practise the rest of the stack: async serving, streaming, retrieval, observability and mobile. The interesting code in them is rarely the model call. It's the async boundary around it, the fallback when it fails, and the test suite that runs without it.",
   ],
+  facts: [
+    { label: "Now", value: "AI Engineer Trainee at Neural Defend" },
+    { label: "Focus", value: "LLM systems, RAG, MLOps, deepfake detection" },
+    {
+      label: "Education",
+      value: "B.Tech, Artificial Intelligence and Data Science, Karpagam College of Engineering, 2022 to 2026",
+    },
+    { label: "Works in", value: "Python first, with SQL and JavaScript" },
+  ],
+  certifications: [
+    {
+      name: "Python for Data Science",
+      issuer: "IBM",
+      href: "https://www.credly.com/badges/1551bdef-967f-4fa4-8614-63540b0ac43e/public_url",
+    },
+    {
+      name: "Artificial Intelligence Fundamentals",
+      issuer: "IBM",
+      href: "https://www.credly.com/badges/fc519bab-f5a5-4afd-bc0d-cf375408da9f/public_url",
+    },
+    {
+      name: "Qlik Sense Business Analyst",
+      issuer: "Qlik",
+      href: "https://www.credly.com/badges/5e85b538-6be7-420d-ab04-32d62f69d14f/public_url",
+    },
+  ],
+  profiles: [
+    { label: "GitHub", href: "https://github.com/Sabharisriram" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/sabhari-sriram" },
+    { label: "LeetCode", href: "https://leetcode.com/u/sabhari_sriram/" },
+  ],
+};
+
+// ─── APPROACH ─────────────────────────────────────────────────────────────────
+
+export const approach = {
+  heading: "How I build",
+  lead: "Three habits that show up in every project above.",
   principles: [
     {
       title: "Keep the model off the critical path",
@@ -539,6 +580,11 @@ export const contact = {
       label: "linkedin.com/in/sabhari-sriram",
       href: "https://www.linkedin.com/in/sabhari-sriram",
       type: "linkedin",
+    },
+    {
+      label: "leetcode.com/u/sabhari_sriram",
+      href: "https://leetcode.com/u/sabhari_sriram/",
+      type: "leetcode",
     },
   ] as ContactLink[],
 };
