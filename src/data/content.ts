@@ -106,7 +106,7 @@ export const experience: ExperienceEntry[] = [
       "Working on production deepfake-detection systems: building adversarial test datasets, evaluating detection models against real-world AI-generated media, and hardening the pipeline that separates real from fake.",
   },
   {
-    period: "2026",
+    period: "Oct 2026 — Nov 2026",
     role: "AI Intern",
     org: "Neural Defend",
     summary:
