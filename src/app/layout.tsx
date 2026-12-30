@@ -1,16 +1,30 @@
 import type { Metadata } from "next";
-import { Archivo, IBM_Plex_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const archivo = Archivo({
-  subsets: ["latin"],
+// Self-hosted (SIL Open Font License): no network request to a font service.
+const archivo = localFont({
+  src: "../fonts/archivo.woff2",
   variable: "--font-archivo",
+  weight: "100 900",
+  display: "swap",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 });
 
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
+const sourceSerif = localFont({
+  src: "../fonts/source-serif.woff2",
+  variable: "--font-source-serif",
+  weight: "200 900",
+  display: "swap",
+});
+
+const plexMono = localFont({
+  src: [
+    { path: "../fonts/plex-mono-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/plex-mono-500.woff2", weight: "500", style: "normal" },
+  ],
   variable: "--font-plex",
-  weight: ["400", "500"],
+  display: "swap",
 });
 
 const description =
@@ -52,8 +66,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${archivo.variable} ${plexMono.variable}`}>
-      <body className="antialiased">
+    <html lang="en" className={`${archivo.variable} ${sourceSerif.variable} ${plexMono.variable}`}>
+      <body className="antialiased font-sans">
         {children}
         <script
           type="application/ld+json"

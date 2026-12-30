@@ -30,48 +30,51 @@ function LinkedinIcon({ size = 17 }: { size?: number }) {
 }
 
 export default function Contact() {
+  const email = contact.links.find((l) => l.type === "email");
+  const others = contact.links.filter((l) => l.type !== "email");
+
   return (
-    <section
-      id="contact"
-      className="py-32 border-t border-[var(--line)] relative overflow-hidden"
-    >
-      <div
-        className="absolute bottom-[-200px] left-1/2 -translate-x-1/2 h-[420px] w-[720px] pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse at center, rgba(255,122,89,0.08) 0%, transparent 65%)",
-        }}
-      />
-      <div className="relative max-w-6xl mx-auto px-6">
-        <h2 className="text-4xl sm:text-7xl font-extrabold tracking-[-0.035em] text-content max-w-4xl leading-[1.0]">
+    // the back cover: a full-width dark band
+    <section id="contact" className="instrument bg-paper scroll-mt-16 mt-8">
+      <div className="doc py-24 sm:py-32">
+        <h2 className="display max-w-[14ch] text-[clamp(2.5rem,7.4vw,6rem)] text-fg">
           {contact.heading}
         </h2>
-        <p className="mt-6 text-lg text-muted leading-relaxed max-w-xl">
-          {contact.subtext}
-        </p>
 
-        <ul className="mt-12 space-y-4">
-          {contact.links.map((l) => (
-            <li key={l.href}>
+        <div className="mt-12 grid lg:grid-cols-[1.2fr_0.8fr] gap-12 lg:gap-20 border-t border-rule-strong pt-10">
+          <div>
+            <p className="lead max-w-[40ch] !text-body">{contact.subtext}</p>
+            {email && (
               <a
-                href={l.href}
-                target={l.type === "email" ? undefined : "_blank"}
-                rel={l.type === "email" ? undefined : "noopener noreferrer"}
-                className="group inline-flex items-center gap-4"
+                href={email.href}
+                className="mt-8 inline-flex items-center gap-3 text-[clamp(1.15rem,2.6vw,1.75rem)] font-semibold text-fg underline decoration-accent decoration-2 underline-offset-8 hover:text-accent transition-colors"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-md border border-[var(--line-strong)] text-muted transition-colors group-hover:border-signal group-hover:text-signal">
-                  {l.type === "email" && <Mail size={17} strokeWidth={1.8} />}
-                  {l.type === "github" && <GithubIcon />}
-                  {l.type === "linkedin" && <LinkedinIcon />}
-                  {l.type === "leetcode" && <Code2 size={17} strokeWidth={1.8} />}
-                </span>
-                <span className="link-under font-mono text-sm sm:text-base text-content">
-                  {l.label}
-                </span>
+                <Mail size={22} strokeWidth={1.8} className="shrink-0" />
+                {email.label}
               </a>
-            </li>
-          ))}
-        </ul>
+            )}
+          </div>
+
+          <ul className="self-start border-t border-rule-strong">
+            {others.map((l) => (
+              <li key={l.href} className="border-b border-rule">
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-4 py-4 text-body hover:text-fg transition-colors"
+                >
+                  <span className="text-soft group-hover:text-accent transition-colors">
+                    {l.type === "github" && <GithubIcon />}
+                    {l.type === "linkedin" && <LinkedinIcon />}
+                    {l.type === "leetcode" && <Code2 size={17} strokeWidth={1.8} />}
+                  </span>
+                  <span className="font-mono text-sm">{l.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

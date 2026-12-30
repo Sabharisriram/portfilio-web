@@ -1,10 +1,20 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Sabhari Sriram — AI Engineer";
+export const alt = "Sabhari Sriram, AI Engineer. AI systems that survive contact with production.";
 
-export default function OpengraphImage() {
+const INK = "#0b1020";
+
+export default async function OpengraphImage() {
+  const fontDir = join(process.cwd(), "src", "fonts");
+  const [bold, medium] = await Promise.all([
+    readFile(join(fontDir, "archivo-800.ttf")),
+    readFile(join(fontDir, "archivo-500.ttf")),
+  ]);
+
   return new ImageResponse(
     (
       <div
@@ -14,77 +24,54 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#070b14",
+          background: "#f5f6f8",
           backgroundImage:
-            "linear-gradient(rgba(148,180,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(148,180,255,0.07) 1px, transparent 1px)",
-          backgroundSize: "56px 56px",
-          padding: "72px 80px",
-          fontFamily: "sans-serif",
+            "linear-gradient(rgba(31,59,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(31,59,255,0.08) 1px, transparent 1px)",
+          backgroundSize: "40px 40px",
+          padding: "64px 72px",
+          fontFamily: "Archivo",
+          color: INK,
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "12px",
-          }}
-        >
-          <div
-            style={{
-              width: "10px",
-              height: "10px",
-              borderRadius: "50%",
-              background: "#4ade80",
-            }}
-          />
-          <span style={{ color: "#94a2bd", fontSize: "24px" }}>
-            AI Engineer at Neural Defend
-          </span>
-        </div>
-
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <span
-            style={{
-              color: "#e9edf6",
-              fontSize: "76px",
-              fontWeight: 700,
-              letterSpacing: "-2px",
-              lineHeight: 1.05,
-            }}
-          >
-            AI systems that survive
+          <span style={{ fontSize: "92px", fontWeight: 800, letterSpacing: "-4px", lineHeight: 1 }}>
+            AI systems that
           </span>
-          <span
-            style={{
-              color: "#e9edf6",
-              fontSize: "76px",
-              fontWeight: 700,
-              letterSpacing: "-2px",
-              lineHeight: 1.05,
-            }}
-          >
-            contact with production.
+          <span style={{ fontSize: "92px", fontWeight: 800, letterSpacing: "-4px", lineHeight: 1 }}>
+            survive contact
+          </span>
+          <span style={{ fontSize: "92px", fontWeight: 800, letterSpacing: "-4px", lineHeight: 1 }}>
+            with production.
           </span>
         </div>
 
         <div
           style={{
             display: "flex",
+            borderTop: `4px solid ${INK}`,
+            paddingTop: "22px",
             justifyContent: "space-between",
-            alignItems: "center",
           }}
         >
-          <span
-            style={{ color: "#7dd6ff", fontSize: "28px", fontWeight: 600 }}
-          >
-            Sabhari Sriram
-          </span>
-          <span style={{ color: "#5b6880", fontSize: "22px" }}>
-            LLMs · RAG · MLOps · Observability
-          </span>
+          {[
+            ["Author", "Sabhari Sriram"],
+            ["Role", "AI Engineer, Neural Defend"],
+            ["Works on", "LLM systems, RAG, MLOps"],
+          ].map(([k, v]) => (
+            <div key={k} style={{ display: "flex", flexDirection: "column" }}>
+              <span style={{ fontSize: "20px", fontWeight: 500, color: "#5d667b" }}>{k}</span>
+              <span style={{ fontSize: "28px", fontWeight: 800, marginTop: "4px" }}>{v}</span>
+            </div>
+          ))}
         </div>
       </div>
     ),
-    { ...size }
+    {
+      ...size,
+      fonts: [
+        { name: "Archivo", data: bold, weight: 800, style: "normal" },
+        { name: "Archivo", data: medium, weight: 500, style: "normal" },
+      ],
+    }
   );
 }

@@ -1,88 +1,76 @@
 import { about, hero } from "@/data/content";
+import Section from "@/components/Section";
 import { ArrowUpRight } from "lucide-react";
 
 export default function About() {
   return (
-    <section id="about" className="py-28 border-t border-[var(--line)] scroll-mt-8">
-      <div className="max-w-6xl mx-auto px-6">
-        <h2 className="text-4xl sm:text-6xl font-extrabold tracking-[-0.03em] text-content">
-          {about.heading}
-        </h2>
-
-        <div className="mt-10 grid lg:grid-cols-[1.25fr_0.75fr] gap-12 lg:gap-20">
-          {/* bio */}
-          <div>
-            <p className="text-xl sm:text-2xl leading-snug text-content max-w-2xl">
-              {about.lead}
+    <Section id="about" title={about.heading}>
+      <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-12 lg:gap-20">
+        {/* bio */}
+        <div>
+          <p className="lead max-w-[36ch]">{about.lead}</p>
+          {about.paragraphs.map((p) => (
+            <p key={p.slice(0, 24)} className="prose mt-5 max-w-[62ch]">
+              {p}
             </p>
-            {about.paragraphs.map((p) => (
-              <p
-                key={p.slice(0, 24)}
-                className="mt-5 text-lg text-muted leading-relaxed max-w-prose"
-              >
-                {p}
-              </p>
-            ))}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+          ))}
+          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a
+              href={hero.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-solid"
+            >
+              Open my resume
+              <ArrowUpRight size={15} strokeWidth={2.4} />
+            </a>
+            {about.profiles.map((pr) => (
               <a
-                href={hero.resumeUrl}
+                key={pr.label}
+                href={pr.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-md bg-signal px-5 py-2.5 text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5"
+                className="link-under text-sm font-semibold"
               >
-                Open my resume
-                <ArrowUpRight size={15} strokeWidth={2.4} />
+                {pr.label}
               </a>
-              {about.profiles.map((pr) => (
-                <a
-                  key={pr.label}
-                  href={pr.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-under text-sm text-content"
-                >
-                  {pr.label}
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* facts */}
-          <div className="self-start">
-            <dl className="border-t border-[var(--line-strong)]">
-              {about.facts.map((f) => (
-                <div
-                  key={f.label}
-                  className="grid grid-cols-[92px_1fr] gap-4 py-4 border-b border-[var(--line)]"
-                >
-                  <dt className="text-sm text-dim">{f.label}</dt>
-                  <dd className="text-content leading-snug">{f.value}</dd>
-                </div>
-              ))}
-              <div className="grid grid-cols-[92px_1fr] gap-4 py-4 border-b border-[var(--line)]">
-                <dt className="text-sm text-dim">Certified</dt>
-                <dd>
-                  <ul className="space-y-1.5">
-                    {about.certifications.map((c) => (
-                      <li key={c.name} className="leading-snug">
-                        <a
-                          href={c.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="link-under text-content"
-                        >
-                          {c.name}
-                        </a>
-                        <span className="text-dim">, {c.issuer}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
-            </dl>
+            ))}
           </div>
         </div>
+
+        {/* facts table */}
+        <dl className="self-start border-t border-fg">
+          {about.facts.map((f) => (
+            <div
+              key={f.label}
+              className="grid grid-cols-[88px_1fr] gap-4 py-4 border-b border-rule"
+            >
+              <dt className="note pt-0.5">{f.label}</dt>
+              <dd className="text-[0.95rem] text-fg leading-snug">{f.value}</dd>
+            </div>
+          ))}
+          <div className="grid grid-cols-[88px_1fr] gap-4 py-4 border-b border-rule">
+            <dt className="note pt-0.5">Certified</dt>
+            <dd>
+              <ul className="space-y-1.5 text-[0.95rem]">
+                {about.certifications.map((c) => (
+                  <li key={c.name} className="leading-snug">
+                    <a
+                      href={c.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link-under"
+                    >
+                      {c.name}
+                    </a>
+                    <span className="text-soft">, {c.issuer}</span>
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        </dl>
       </div>
-    </section>
+    </Section>
   );
 }

@@ -243,7 +243,7 @@ export default function SystemPanel() {
   ];
 
   return (
-    <div className="panel rounded-2xl overflow-hidden">
+    <div className="instrument panel rounded-xl overflow-hidden">
       {/* title bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-b border-[var(--line)]">
         <div className="flex items-center gap-2.5">
@@ -257,9 +257,9 @@ export default function SystemPanel() {
         </span>
       </div>
 
-      <div className="grid lg:grid-cols-[1.5fr_1fr]">
+      <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr]">
         {/* left: the flow */}
-        <div className="p-5 lg:border-r border-[var(--line)] flex flex-col">
+        <div className="min-w-0 p-5 lg:border-r border-[var(--line)] flex flex-col">
           <div className="overflow-x-auto -mx-1 px-1 mb-4 md:mb-0">
             <div className="min-w-[540px]">
             <FlowDiagram
@@ -292,7 +292,7 @@ export default function SystemPanel() {
                   className="h-2.5 rounded-sm transition-colors duration-500"
                   style={{
                     background:
-                      i < traffic / 10 ? "#7dd6ff" : "rgba(148,180,255,0.12)",
+                      i < traffic / 10 ? "var(--accent)" : "var(--line-strong)",
                   }}
                 />
               ))}
@@ -345,15 +345,33 @@ export default function SystemPanel() {
             )}
           </div>
 
-          <p className="mt-6 lg:mt-auto pt-6 text-sm text-dim leading-relaxed max-w-xl">
-            This runs in your browser with the thresholds from the real engine
-            in my Shadow LLM Platform. Switch strategy, or degrade the candidate
-            and watch the rollback guard cut its traffic to zero.
-          </p>
+
+          {/* the rules being applied */}
+          <dl className="mt-8 lg:mt-auto pt-6 text-xs">
+            {(Object.keys(STRATEGIES) as StrategyKey[]).map((k) => (
+              <div
+                key={k}
+                className={`grid grid-cols-[104px_1fr] gap-3 py-2 border-t border-[var(--line)] transition-colors ${
+                  strategy === k ? "text-content" : "text-dim"
+                }`}
+              >
+                <dt className="font-semibold">{STRATEGIES[k].label}</dt>
+                <dd className="font-mono">
+                  {`promote at semantic ≥ ${STRATEGIES[k].semantic} and latency < ${STRATEGIES[k].latency}×`}
+                </dd>
+              </div>
+            ))}
+            <div className="grid grid-cols-[104px_1fr] gap-3 py-2 border-t border-[var(--line)] text-dim">
+              <dt className="font-semibold">Always</dt>
+              <dd className="font-mono">
+                {`roll back to 0% if semantic < ${ROLLBACK_SEMANTIC_FLOOR.toFixed(2)} or divergence > 15%`}
+              </dd>
+            </div>
+          </dl>
         </div>
 
         {/* right: the engine */}
-        <div className="p-5 border-t lg:border-t-0 border-[var(--line)] bg-[rgba(7,11,20,0.35)]">
+        <div className="min-w-0 p-5 border-t lg:border-t-0 border-[var(--line)] bg-[rgba(7,11,20,0.35)]">
           <div className="text-sm font-semibold text-content">Promotion engine</div>
           <p className="mt-1 text-xs text-dim">
             One-hour rolling window, evaluated every five minutes. Here, every few seconds.

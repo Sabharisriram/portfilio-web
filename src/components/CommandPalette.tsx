@@ -143,7 +143,7 @@ export default function CommandPalette() {
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-start justify-center px-4 pt-[14vh] bg-[rgba(4,7,13,0.72)] backdrop-blur-sm"
+      className="fixed inset-0 z-[60] flex items-start justify-center px-4 pt-[14vh] bg-[rgba(11,16,32,0.45)] backdrop-blur-sm"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) hide();
       }}
@@ -153,7 +153,7 @@ export default function CommandPalette() {
         aria-modal="true"
         aria-label="Command palette"
         onKeyDown={onKeyDown}
-        className="panel w-full max-w-lg rounded-xl overflow-hidden"
+        className="w-full max-w-lg rounded-lg overflow-hidden bg-sheet border border-rule-strong shadow-[0_30px_70px_-20px_rgba(11,16,32,0.45)]"
       >
         <input
           ref={input}

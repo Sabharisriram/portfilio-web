@@ -2,13 +2,15 @@ import { footer } from "@/data/content";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-[var(--line)] py-8">
-      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between flex-wrap gap-3">
-        <span className="text-sm text-muted">
-          {footer.name} <span className="text-dim">· {footer.role}</span>
+    <footer className="doc py-8">
+      <div className=" flex flex-wrap items-baseline justify-between gap-3">
+        <span className="text-sm text-fg font-semibold">
+          {footer.name}
+          <span className="font-normal text-soft">, {footer.role}</span>
         </span>
-        <span className="font-mono text-[11px] text-dim">
-          © {new Date().getFullYear()} · built with Next.js, deployed on Vercel
+        <span className="note">
+          Set in Archivo, Source Serif and IBM Plex Mono. Built with Next.js.{" "}
+          {new Date().getFullYear()}.
         </span>
       </div>
     </footer>

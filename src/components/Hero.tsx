@@ -3,49 +3,53 @@ import SystemPanel from "@/components/SystemPanel";
 
 export default function Hero() {
   return (
-    <section className="relative pt-36 pb-24 overflow-hidden">
-      <div className="blueprint absolute inset-0 pointer-events-none" />
-      <div
-        className="absolute -top-40 right-[-12%] h-[560px] w-[760px] pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse at center, rgba(125,214,255,0.10) 0%, transparent 65%)",
-        }}
-      />
+    <section className="relative pt-32 sm:pt-40 pb-24">
+      <div className="graph absolute inset-x-0 top-0 h-[620px] pointer-events-none" />
 
-      <div className="relative max-w-6xl mx-auto px-6">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[var(--line-strong)] bg-panel px-3.5 py-1.5">
-          <span className="dot-live h-1.5 w-1.5 rounded-full bg-ok" />
-          <span className="font-mono text-xs text-muted">{hero.badge}</span>
-        </div>
-
-        <h1 className="mt-7 max-w-5xl text-[clamp(2.5rem,7.2vw,5.6rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-content">
+      <div className="doc relative">
+        <h1 className="display max-w-[15ch] text-[clamp(2.7rem,8.2vw,6.6rem)] text-fg">
           {hero.headline}
         </h1>
 
-        <div className="mt-8 grid lg:grid-cols-[1.2fr_0.8fr] gap-8 items-end">
-          <p className="text-lg sm:text-xl text-muted leading-relaxed max-w-2xl">
-            {hero.subtext}
-          </p>
-          <div className="flex flex-wrap items-center gap-4 lg:justify-end">
-            <a
-              href={hero.ctas.primary.href}
-              className="rounded-md bg-signal px-6 py-3 text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5"
+        {/* title block: the document's front matter */}
+        <dl className="mt-12 grid grid-cols-2 lg:grid-cols-4 border-t-2 border-fg">
+          {hero.frontMatter.map((f) => (
+            <div
+              key={f.label}
+              className="py-4 pr-6 border-b border-rule-strong"
             >
+              <dt className="note">{f.label}</dt>
+              <dd className="mt-1 text-[0.95rem] font-semibold text-fg leading-snug">
+                {f.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="mt-10 grid lg:grid-cols-[1.35fr_0.65fr] gap-8 lg:gap-16 items-end">
+          <p className="lead max-w-[34ch] sm:max-w-[44ch]">{hero.subtext}</p>
+          <div className="flex flex-wrap items-center gap-3 lg:justify-end">
+            <a href={hero.ctas.primary.href} className="btn btn-solid">
               {hero.ctas.primary.label}
             </a>
-            <a
-              href={hero.ctas.ghost.href}
-              className="rounded-md border border-[var(--line-strong)] px-6 py-3 text-sm font-semibold text-content transition-colors hover:border-signal hover:text-signal"
-            >
+            <a href={hero.ctas.ghost.href} className="btn btn-line">
               {hero.ctas.ghost.label}
             </a>
           </div>
         </div>
 
-        <div className="mt-16">
+        <figure className="mt-16">
           <SystemPanel />
-        </div>
+          <figcaption className="mt-4 row">
+            <span className="label">Fig. 1</span>
+            <span className="text-sm text-body max-w-3xl leading-relaxed">
+              A working model of the promotion engine from my Shadow LLM
+              Platform, running in your browser with the real thresholds. Switch
+              strategy, or degrade the candidate and watch the rollback guard cut
+              its traffic to zero.
+            </span>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

@@ -39,14 +39,14 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
+      className={`fixed top-0 inset-x-0 z-50 border-b transition-colors duration-300 ${
         scrolled
-          ? "bg-[rgba(7,11,20,0.82)] backdrop-blur-md border-b border-[var(--line)]"
-          : "bg-transparent border-b border-transparent"
+          ? "bg-[rgba(245,246,248,0.88)] backdrop-blur-md border-rule"
+          : "bg-transparent border-transparent"
       }`}
     >
-      <nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        <a href="#" className="font-bold text-content tracking-tight">
+      <nav className="doc h-16 flex items-center justify-between">
+        <a href="#" className="display-2 text-[1.05rem] text-fg">
           Sabhari Sriram
         </a>
 
@@ -56,8 +56,10 @@ export default function Navbar() {
               key={l.href}
               href={l.href}
               aria-current={active === l.href ? "true" : undefined}
-              className={`hidden md:inline text-sm transition-colors hover:text-content ${
-                active === l.href ? "text-content" : "text-muted"
+              className={`hidden md:inline text-sm transition-colors hover:text-fg ${
+                active === l.href
+                  ? "text-fg font-semibold underline decoration-accent decoration-2 underline-offset-[6px]"
+                  : "text-body"
               }`}
             >
               {l.label}
@@ -66,8 +68,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event("open-command-palette"))}
-            className="hidden lg:inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-content"
-            aria-label="Open command palette"
+            className="hidden lg:inline-flex items-center gap-2 text-sm text-body transition-colors hover:text-fg"
           >
             Jump to <kbd>Ctrl K</kbd>
           </button>
@@ -75,7 +76,7 @@ export default function Navbar() {
             href={hero.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-md border border-[var(--line-strong)] px-4 py-1.5 text-sm text-content transition-colors hover:border-signal hover:text-signal"
+            className="btn btn-solid !py-1.5 !px-3.5"
           >
             Resume
           </a>
@@ -83,7 +84,7 @@ export default function Navbar() {
       </nav>
       <div
         ref={bar}
-        className="scroll-progress absolute bottom-[-1px] left-0 h-px w-full bg-trace"
+        className="scroll-progress absolute bottom-[-1px] left-0 h-[2px] w-full bg-accent"
         aria-hidden="true"
       />
     </header>

@@ -78,7 +78,7 @@ export default function FlowDiagram({
           markerHeight="7"
           orient="auto-start-reverse"
         >
-          <path d="M0 0.5 L7 4 L0 7.5 z" fill="#7dd6ff" />
+          <path d="M0 0.5 L7 4 L0 7.5 z" fill="var(--accent)" />
         </marker>
         <marker
           id={`${uid}-arrow-async`}
@@ -89,7 +89,7 @@ export default function FlowDiagram({
           markerHeight="7"
           orient="auto-start-reverse"
         >
-          <path d="M0 0.5 L7 4 L0 7.5 z" fill="#94a2bd" />
+          <path d="M0 0.5 L7 4 L0 7.5 z" fill="var(--soft)" />
         </marker>
       </defs>
 
@@ -106,8 +106,8 @@ export default function FlowDiagram({
             <path
               d={d}
               fill="none"
-              stroke={e.async ? "#94a2bd" : "#7dd6ff"}
-              strokeOpacity={e.async ? 0.75 : 0.85}
+              stroke={e.async ? "var(--soft)" : "var(--accent)"}
+              strokeOpacity={e.async ? 0.9 : 0.9}
               strokeWidth="1.4"
               className={e.async ? "flow-edge-async" : "flow-edge"}
               markerEnd={`url(#${uid}-arrow${e.async ? "-async" : ""})`}
@@ -117,7 +117,7 @@ export default function FlowDiagram({
                 <circle
                   key={offset}
                   r="3"
-                  fill={e.async ? "#e9edf6" : "#7dd6ff"}
+                  fill={e.async ? "var(--fg)" : "var(--accent)"}
                 >
                   <animateMotion
                     dur="1.6s"
@@ -133,7 +133,7 @@ export default function FlowDiagram({
                 y={vertical ? mid[1] + 4 : mid[1] - 9}
                 textAnchor={vertical ? "start" : "middle"}
                 fontSize="10.5"
-                fill="#94a2bd"
+                fill="var(--soft)"
                 className="font-mono"
               >
                 {e.label}
@@ -155,9 +155,9 @@ export default function FlowDiagram({
               width={w}
               height={NODE_H}
               rx="8"
-              fill={core ? "#12213d" : "#0b1222"}
-              stroke={core ? "#7dd6ff" : "rgba(148,180,255,0.28)"}
-              strokeOpacity={core ? 0.6 : 1}
+              fill={core ? "var(--accent-soft)" : "var(--sheet)"}
+              stroke={core ? "var(--accent)" : "var(--line-strong)"}
+              strokeOpacity={core ? 0.75 : 1}
               strokeWidth="1"
               strokeDasharray={ext ? "4 3" : undefined}
             />
@@ -166,12 +166,12 @@ export default function FlowDiagram({
               y={n.y + (n.sub ? 21 : 30)}
               fontSize="13"
               fontWeight="600"
-              fill={ext ? "#c3cde0" : "#e9edf6"}
+              fill="var(--fg)"
             >
               {n.label}
             </text>
             {n.sub && (
-              <text x={n.x + 12} y={n.y + 37} fontSize="10.5" fill="#94a2bd">
+              <text x={n.x + 12} y={n.y + 37} fontSize="10.5" fill="var(--soft)">
                 {n.sub}
               </text>
             )}
@@ -184,7 +184,7 @@ export default function FlowDiagram({
 
 export function DiagramLegend() {
   return (
-    <div className="flex flex-wrap gap-x-6 gap-y-1.5 text-xs text-dim">
+    <div className="flex flex-wrap gap-x-6 gap-y-1.5 text-xs text-soft">
       <span className="inline-flex items-center gap-2">
         <span className="inline-block w-6 border-t-2 border-dashed border-trace" />
         request path
@@ -194,11 +194,11 @@ export function DiagramLegend() {
         background work
       </span>
       <span className="inline-flex items-center gap-2">
-        <span className="inline-block h-3 w-5 rounded-sm border border-trace/60 bg-[#12213d]" />
+        <span className="inline-block h-3 w-5 rounded-sm border border-accent bg-tint" />
         the core of what I built
       </span>
       <span className="inline-flex items-center gap-2">
-        <span className="inline-block h-3 w-5 rounded-sm border border-dashed border-[rgba(148,180,255,0.4)]" />
+        <span className="inline-block h-3 w-5 rounded-sm border border-dashed border-rule-strong bg-sheet" />
         external service
       </span>
     </div>

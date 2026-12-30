@@ -86,9 +86,9 @@ export default function DeadReckoning() {
   const bearingDeg = (toDeg(brng) + 360) % 360;
 
   return (
-    <div className="rounded-xl border border-[var(--line)] bg-[rgba(11,18,34,0.6)] overflow-hidden">
-      <div className="grid lg:grid-cols-[1.5fr_1fr]">
-        <div className="p-5 lg:border-r border-[var(--line)]">
+    <div className="instrument panel rounded-xl overflow-hidden">
+      <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr]">
+        <div className="min-w-0 p-5 lg:border-r border-[var(--line)]">
           <svg
             viewBox={`0 0 ${W} ${H}`}
             className="w-full h-auto"
@@ -99,7 +99,7 @@ export default function DeadReckoning() {
             <polyline
               points={TOWNS.map((t) => px(t).join(",")).join(" ")}
               fill="none"
-              stroke="rgba(148,180,255,0.28)"
+              stroke="var(--line-strong)"
               strokeWidth="2"
               strokeLinejoin="round"
             />
@@ -109,25 +109,25 @@ export default function DeadReckoning() {
               y1={cy}
               x2={dx}
               y2={dy}
-              stroke="#7dd6ff"
+              stroke="var(--accent)"
               strokeOpacity="0.5"
               strokeWidth="1.2"
               strokeDasharray="5 5"
             />
             {/* distance already covered by the time the stop happens */}
-            <line x1={cx} y1={cy} x2={fx} y2={fy} stroke="#ff7a59" strokeWidth="2.5" />
+            <line x1={cx} y1={cy} x2={fx} y2={fy} stroke="var(--alert)" strokeWidth="2.5" />
 
             {TOWNS.map((t) => {
               const [x, y] = px(t);
               return (
                 <g key={t.name}>
-                  <circle cx={x} cy={y} r="3.5" fill="#5b6880" />
+                  <circle cx={x} cy={y} r="3.5" fill="var(--soft)" />
                   <text
                     x={x}
                     y={y + (t.dy ?? -12)}
                     textAnchor="middle"
                     fontSize="11.5"
-                    fill="#94a2bd"
+                    fill="var(--body)"
                   >
                     {t.name}
                   </text>
@@ -136,8 +136,8 @@ export default function DeadReckoning() {
             })}
 
             {/* current GPS fix */}
-            <circle cx={cx} cy={cy} r="7" fill="#070b14" stroke="#7dd6ff" strokeWidth="2" />
-            <circle cx={cx} cy={cy} r="2.5" fill="#7dd6ff" />
+            <circle cx={cx} cy={cy} r="7" fill="var(--paper)" stroke="var(--accent)" strokeWidth="2" />
+            <circle cx={cx} cy={cy} r="2.5" fill="var(--accent)" />
 
             {/* projected position and the search area around it */}
             <g style={{ transition: "transform 200ms ease" }}>
@@ -146,11 +146,11 @@ export default function DeadReckoning() {
                 cy={fy}
                 r="26"
                 fill="rgba(255,122,89,0.10)"
-                stroke="#ff7a59"
+                stroke="var(--alert)"
                 strokeOpacity="0.6"
                 strokeDasharray="3 4"
               />
-              <circle cx={fx} cy={fy} r="5" fill="#ff7a59" />
+              <circle cx={fx} cy={fy} r="5" fill="var(--alert)" />
             </g>
           </svg>
 
@@ -170,7 +170,7 @@ export default function DeadReckoning() {
           </div>
         </div>
 
-        <div className="p-5 border-t lg:border-t-0 border-[var(--line)] bg-[rgba(7,11,20,0.35)]">
+        <div className="min-w-0 p-5 border-t lg:border-t-0 border-[var(--line)] bg-[rgba(7,11,20,0.35)]">
           <div className="text-sm font-semibold text-content">
             Try it: push lunch back
           </div>

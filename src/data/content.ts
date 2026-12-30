@@ -94,6 +94,13 @@ export const hero = {
     ghost: { label: "Get in touch", href: "#contact" },
   },
   resumeUrl: "/resume.pdf",
+  // the document's title block
+  frontMatter: [
+    { label: "Author", value: "Sabhari Sriram" },
+    { label: "Role", value: "AI Engineer Trainee, Neural Defend" },
+    { label: "Based in", value: "Bengaluru, India" },
+    { label: "Works on", value: "LLM systems, RAG, MLOps" },
+  ],
 };
 
 // ─── EXPERIENCE ──────────────────────────────────────────────────────────────

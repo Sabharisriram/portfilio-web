@@ -1,34 +1,31 @@
 import { experience } from "@/data/content";
+import Section from "@/components/Section";
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-28 border-t border-[var(--line)]">
-      <div className="max-w-6xl mx-auto px-6">
-        <h2 className="text-4xl sm:text-6xl font-extrabold tracking-[-0.03em] text-content">
-          Experience
-        </h2>
-
-        <ol className="mt-14 relative border-l border-[var(--line-strong)] ml-1">
-          {experience.map((e, i) => (
-            <li key={e.period} className="relative pl-10 pb-14 last:pb-0">
-              {/* node */}
-              <span
-                className={`absolute -left-[5px] top-1.5 h-[9px] w-[9px] rounded-full ${
-                  i === 0 ? "bg-ok dot-live" : "bg-dim"
-                }`}
-              />
-              <div className="font-mono text-xs text-trace">{e.period}</div>
-              <h3 className="mt-2 text-xl font-semibold text-content">
-                {e.role}{" "}
-                <span className="text-muted font-normal">· {e.org}</span>
+    <Section id="experience" title="Experience">
+      <ol>
+        {experience.map((e, i) => (
+          <li
+            key={e.period}
+            className={`row py-7 border-b border-rule ${i === 0 ? "border-t" : ""}`}
+          >
+            <div className="note pt-1.5 flex items-center gap-2 self-start">
+              {i === 0 && (
+                <span className="dot-live inline-block h-2 w-2 rounded-full bg-ok" />
+              )}
+              {e.period}
+            </div>
+            <div>
+              <h3 className="text-xl font-bold text-fg">
+                {e.role}
+                <span className="font-normal text-soft">, {e.org}</span>
               </h3>
-              <p className="mt-3 text-muted leading-relaxed max-w-2xl">
-                {e.summary}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
+              <p className="prose mt-2 max-w-[66ch]">{e.summary}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </Section>
   );
 }

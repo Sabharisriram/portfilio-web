@@ -1,34 +1,68 @@
 @import "tailwindcss";
 
-/* ── Design tokens ─────────────────────────────────────────────────────────── */
-@theme inline {
-  /* surfaces — deep navy ink, not neutral black */
-  --color-ink:        #070b14;
-  --color-panel:      #0b1222;
-  --color-panel-2:    #0f1a30;
-  --color-raise:      #13203a;
-
-  /* text */
-  --color-content:    #e9edf6;
-  --color-muted:      #94a2bd;
-  --color-dim:        #8290aa;
-
-  /* semantic accents */
-  --color-trace:      #7dd6ff;  /* telemetry: data, metrics, traces */
-  --color-signal:     #ff7a59;  /* human actions: links, CTAs */
-  --color-ok:         #4ade80;  /* status: healthy */
-
-  /* fonts */
-  --font-sans: var(--font-archivo);
-  --font-mono: var(--font-plex);
+/* ── Design tokens ─────────────────────────────────────────────────────────────
+   The page is paper and ink. Anything you can operate (the simulator, the
+   dead-reckoning demo) is a dark "instrument" set into the page: the same
+   token names resolve to a dark palette inside `.instrument`.
+   ──────────────────────────────────────────────────────────────────────────── */
+:root {
+  --paper:       #f5f6f8;
+  --sheet:       #ffffff;
+  --raise:       #eceff4;
+  --fg:          #0b1020;
+  --body:        #3a4357;
+  --soft:        #5d667b;
+  --accent:      #1f3bff;
+  --accent-soft: #e6eaff;
+  --alert:       #c93f20;
+  --ok:          #12783a;
+  --line:        #d8dde6;
+  --line-strong: #aeb7c7;
 }
 
-/* ── Runtime CSS vars ───────────────────────────────────────────────────────── */
-:root {
-  --line:        rgba(148, 180, 255, 0.10);
-  --line-strong: rgba(148, 180, 255, 0.18);
-  --trace-glow:  rgba(125, 214, 255, 0.14);
-  --signal:      #ff7a59;
+.instrument {
+  --paper:       #070b14;
+  --sheet:       #0b1222;
+  --raise:       #13203a;
+  --fg:          #e9edf6;
+  --body:        #94a2bd;
+  --soft:        #8290aa;
+  --accent:      #7dd6ff;
+  --accent-soft: #12213d;
+  --alert:       #ff7a59;
+  --ok:          #4ade80;
+  --line:        rgba(148, 180, 255, 0.12);
+  --line-strong: rgba(148, 180, 255, 0.22);
+  color: var(--fg);
+}
+
+@theme inline {
+  /* new names */
+  --color-paper:  var(--paper);
+  --color-sheet:  var(--sheet);
+  --color-fg:     var(--fg);
+  --color-body:   var(--body);
+  --color-soft:   var(--soft);
+  --color-accent: var(--accent);
+  --color-tint:   var(--accent-soft);
+  --color-alert:  var(--alert);
+  --color-ok:     var(--ok);
+  --color-rule:   var(--line);
+  --color-rule-strong: var(--line-strong);
+  --color-raise:  var(--raise);
+
+  /* names the instruments were first written with */
+  --color-ink:     var(--paper);
+  --color-panel:   var(--sheet);
+  --color-content: var(--fg);
+  --color-muted:   var(--body);
+  --color-dim:     var(--soft);
+  --color-trace:   var(--accent);
+  --color-signal:  var(--alert);
+
+  --font-sans:  var(--font-archivo), "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --font-mono:  var(--font-plex), ui-monospace, Consolas, monospace;
 }
 
 /* ── Base ───────────────────────────────────────────────────────────────────── */
@@ -37,90 +71,161 @@ html {
 }
 
 body {
-  background-color: #070b14;
-  color: #e9edf6;
+  background-color: var(--paper);
+  color: var(--fg);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
 ::selection {
-  background: rgba(255, 122, 89, 0.3);
-  color: #fff;
+  background: #cdd5ff;
+  color: #0b1020;
 }
 
-/* ── Scrollbar ──────────────────────────────────────────────────────────────── */
-::-webkit-scrollbar          { width: 6px; }
-::-webkit-scrollbar-track    { background: #070b14; }
-::-webkit-scrollbar-thumb    { background: #13203a; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(125, 214, 255, 0.35); }
-
-/* ── Focus ──────────────────────────────────────────────────────────────────── */
 :focus-visible {
-  outline: 2px solid #7dd6ff;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 2px;
 }
 
-/* ── Hero blueprint grid ────────────────────────────────────────────────────── */
-.blueprint {
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 90% 75% at 50% 20%, black 35%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse 90% 75% at 50% 20%, black 35%, transparent 80%);
+/* ── Type ───────────────────────────────────────────────────────────────────── */
+/* Display: Archivo pushed wide and heavy. Used for the title and headings. */
+.display {
+  font-family: var(--font-archivo), "Segoe UI", Helvetica, Arial, sans-serif;
+  font-stretch: 118%;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+.display-2 {
+  font-family: var(--font-archivo), "Segoe UI", Helvetica, Arial, sans-serif;
+  font-stretch: 112%;
+  font-weight: 750;
+  letter-spacing: -0.028em;
+  line-height: 1.04;
 }
 
-/* ── Panel chrome ───────────────────────────────────────────────────────────── */
+/* Reading text: Source Serif. */
+.lead {
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: clamp(1.3rem, 1.05rem + 1vw, 1.7rem);
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+.prose {
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.62;
+  color: var(--body);
+}
+
+/* Margin labels and table headings. */
+.label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+.note {
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+/* ── Document layout ────────────────────────────────────────────────────────── */
+.doc {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+/* margin column + main column */
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem 3rem;
+}
+@media (min-width: 1024px) {
+  .row {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+}
+
+/* ── Controls ───────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.15rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 650;
+  border: 1px solid var(--fg);
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.btn-solid {
+  background: var(--fg);
+  color: var(--paper);
+}
+.btn-solid:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.btn-line {
+  color: var(--fg);
+}
+.btn-line:hover {
+  background: var(--fg);
+  color: var(--paper);
+}
+
+.link-under {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 150ms ease;
+}
+.link-under:hover {
+  text-decoration-color: var(--accent);
+}
+
+/* ── Title-block graph paper ────────────────────────────────────────────────── */
+.graph {
+  background-image:
+    linear-gradient(rgba(31, 59, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 59, 255, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(180deg, black 0%, black 45%, transparent 92%);
+  -webkit-mask-image: linear-gradient(180deg, black 0%, black 45%, transparent 92%);
+}
+
+/* ── Instrument chrome ──────────────────────────────────────────────────────── */
 .panel {
   background: linear-gradient(180deg, #0f1a30 0%, #0b1222 100%);
-  border: 1px solid var(--line-strong);
+  border: 1px solid #1b2a47;
   box-shadow:
-    0 0 0 1px rgba(7, 11, 20, 0.8),
-    0 24px 60px -24px rgba(0, 0, 0, 0.7),
-    0 0 80px -30px var(--trace-glow);
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 30px 60px -30px rgba(11, 16, 32, 0.55),
+    0 10px 24px -12px rgba(11, 16, 32, 0.35);
 }
 
-/* ── Status dot pulse ───────────────────────────────────────────────────────── */
 @keyframes pulse-dot {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.45); }
-  60%      { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 45%, transparent); }
+  60%      { box-shadow: 0 0 0 6px transparent; }
 }
 .dot-live {
   animation: pulse-dot 2.4s ease-out infinite;
 }
 
-/* ── Log line entrance ──────────────────────────────────────────────────────── */
 @keyframes log-in {
   from { opacity: 0; transform: translateY(5px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 .log-in {
   animation: log-in 0.35s ease-out both;
-}
-
-/* ── Underline link ─────────────────────────────────────────────────────────── */
-.link-under {
-  text-decoration: underline;
-  text-decoration-color: rgba(255, 122, 89, 0.4);
-  text-underline-offset: 5px;
-  text-decoration-thickness: 1px;
-  transition: text-decoration-color 160ms ease, color 160ms ease;
-}
-.link-under:hover {
-  color: #ff7a59;
-  text-decoration-color: #ff7a59;
-}
-
-/* ── Reduced motion ─────────────────────────────────────────────────────────── */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .dot-live, .log-in { animation: none; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
 }
 
 /* ── Diagram edges: dashes travel in the direction of flow ──────────────────── */
@@ -137,51 +242,30 @@ body {
   animation: flow 2.2s linear infinite;
 }
 
-/* ── Disclosure rows (engineering decisions) ────────────────────────────────── */
-details.decision > summary {
-  list-style: none;
-  cursor: pointer;
-}
-details.decision > summary::-webkit-details-marker { display: none; }
-details.decision > summary .chev {
-  transition: transform 180ms ease;
-}
-details.decision[open] > summary .chev {
-  transform: rotate(45deg);
-}
-details.decision[open] > summary {
-  color: #e9edf6;
-}
-
-/* ── Scroll progress ────────────────────────────────────────────────────────── */
-.scroll-progress {
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .flow-edge, .flow-edge-async { animation: none; }
-}
-
-/* ── Case study disclosure ──────────────────────────────────────────────────── */
+/* ── Disclosures ────────────────────────────────────────────────────────────── */
+details.decision > summary,
 details.case > summary {
   list-style: none;
   cursor: pointer;
 }
+details.decision > summary::-webkit-details-marker,
 details.case > summary::-webkit-details-marker { display: none; }
+details.decision > summary .chev { transition: transform 180ms ease; }
+details.decision[open] > summary .chev { transform: rotate(45deg); }
+
 details.case > summary .when-open { display: none; }
 details.case[open] > summary .when-open { display: inline; }
 details.case[open] > summary .when-closed { display: none; }
 details.case > summary .chev { transition: transform 180ms ease; }
 details.case[open] > summary .chev { transform: rotate(180deg); }
 
-/* ── Range inputs ───────────────────────────────────────────────────────────── */
+/* ── Range inputs (inside instruments) ──────────────────────────────────────── */
 .range {
   -webkit-appearance: none;
   appearance: none;
   height: 4px;
   border-radius: 2px;
-  background: rgba(148, 180, 255, 0.2);
+  background: var(--line-strong);
   cursor: pointer;
 }
 .range::-webkit-slider-thumb {
@@ -190,23 +274,38 @@ details.case[open] > summary .chev { transform: rotate(180deg); }
   height: 16px;
   width: 16px;
   border-radius: 50%;
-  background: #ff7a59;
-  border: 2px solid #070b14;
+  background: var(--alert);
+  border: 2px solid var(--paper);
 }
 .range::-moz-range-thumb {
   height: 16px;
   width: 16px;
   border-radius: 50%;
-  background: #ff7a59;
-  border: 2px solid #070b14;
+  background: var(--alert);
+  border: 2px solid var(--paper);
 }
 
-/* ── Keyboard hint ──────────────────────────────────────────────────────────── */
 kbd {
   font-family: var(--font-plex), ui-monospace, monospace;
   font-size: 11px;
   padding: 1px 5px;
   border-radius: 4px;
-  border: 1px solid rgba(148, 180, 255, 0.22);
-  color: #94a2bd;
+  border: 1px solid var(--line-strong);
+  color: var(--soft);
+}
+
+.scroll-progress {
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+/* ── Reduced motion ─────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .dot-live, .log-in, .flow-edge, .flow-edge-async { animation: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
